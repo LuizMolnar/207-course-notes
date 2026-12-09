@@ -438,7 +438,7 @@ those diagrams are still going to be incredibly useful when reasoning about Java
 
 However, Java is different. It has two kinds of types:
 _reference types_ and _primitive types_. Understanding the difference is
-essential for writing correct Java code.
+  essential for writing correct Java code.
 
 Type `String` is a **reference** type. This is like what you are used to from
 Python. A Java variable cannot hold a `String` value directly inside itself;

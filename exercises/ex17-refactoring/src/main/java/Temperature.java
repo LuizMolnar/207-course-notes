@@ -9,21 +9,26 @@
  * this file.
  *
  * (Once the factories exist, a common next step is to make the constructor
- * {@code private} so callers must go through them — try it and re-run the tests.)
+ * {@code private} so callers must go through them — try it and
+ * re-run the tests.)
  *
  * Relevant reading: 13.8. Replace Constructor with Factory Method.
  */
 public class Temperature {
-
+  /** Celsius to Fahrenheit conversion ratio. */
+  private static final double SCALE = 9.0 / 5.0;
+  /** Fahrenheit to Celsius offset. */
+  private static final double OFFSET = 32.0;
+  /** Temperature measured in Celsius. */
   private final double celsius;
 
   /**
    * Creates a Temperature from a value in degrees Celsius.
    *
-   * @param celsius the temperature in degrees Celsius
+   * @param initialCelsius the temperature in degrees Celsius
    */
-  public Temperature(double celsius) {
-    this.celsius = celsius;
+  public Temperature(final double initialCelsius) {
+    this.celsius = initialCelsius;
   }
 
   /**
@@ -41,7 +46,7 @@ public class Temperature {
    * @return degrees Fahrenheit
    */
   public double getFahrenheit() {
-    return celsius * 9 / 5 + 32;
+    return celsius * SCALE + OFFSET;
   }
 
   /**
@@ -50,9 +55,8 @@ public class Temperature {
    * @param celsius degrees Celsius
    * @return a Temperature representing that value
    */
-  public static Temperature fromCelsius(double celsius) {
-    // TODO: return a Temperature for this Celsius value.
-    return null;
+  public static Temperature fromCelsius(final double celsius) {
+    return new Temperature(celsius);
   }
 
   /**
@@ -62,9 +66,7 @@ public class Temperature {
    * @param fahrenheit degrees Fahrenheit
    * @return a Temperature representing that value
    */
-  public static Temperature fromFahrenheit(double fahrenheit) {
-    // TODO: convert Fahrenheit to Celsius, (fahrenheit - 32) * 5 / 9, and return
-    //       a Temperature for it.
-    return null;
+  public static Temperature fromFahrenheit(final double fahrenheit) {
+    return new Temperature((fahrenheit - OFFSET) * (1 / SCALE));
   }
 }
