@@ -1,29 +1,69 @@
+```
 @startuml
 skinparam dpi 150
 skinparam classAttributeIconSize 0
 hide empty members
 
-' Your task (Chapter 3, Question 2): draw the UML class diagram for the
-' Vehicle / Car / ElectricCar / Chargeable code.
-'
-' Define each type as a box, then connect them with the right arrows. One box
-' (Chargeable) is filled in as an example — complete the other three and add the
-' relationships.
-'
-' PlantUML cheat-sheet:
-'   interface Name { + method() : Type }
-'   abstract class Name { # field : Type }
-'   class Name { - field : Type }
-'   Parent    <|-- Child    ' generalization: Child extends Parent
-'   Interface <|.. Class    ' realization:    Class implements Interface
-' (Putting the parent/interface on the LEFT of the arrow keeps it on top.)
-
-interface Chargeable {
-  + charge() : void
+abstract class Item {
+  - title : String
+  - catalogueNumber : String
+  + getTitle() : String
+  + getCatalogueNumber() : String
 }
 
-' TODO: add "abstract class Vehicle", "class Car", and "class ElectricCar"
-'       (with their fields and methods), then add the arrows between all four
-'       types.
+interface Borrowable {
+  + getLoanPeriod() : int
+}
+
+class Book {
+  + getLoanPeriod() : int
+}
+
+class DVD {
+  + getLoanPeriod() : int
+}
+
+class ReferenceItem {
+}
+
+abstract class Person {
+  - name : String
+  - id : String
+  + getName() : String
+  + getId() : String
+}
+
+class Member {
+  + borrow(item : Borrowable) : void
+  + returnItem(item : Borrowable) : void
+  + placeHold(item : Borrowable) : void
+}
+
+class Librarian {
+  + addItem(item : Item) : void
+  + removeItem(item : Item) : void
+}
+
+class Hold {
+  - datePlaced : LocalDate
+  + getDatePlaced() : LocalDate
+}
+
+Item <|-- Book
+Item <|-- DVD
+Item <|-- ReferenceItem
+
+Borrowable <|.. Book
+Borrowable <|.. DVD
+
+Person <|-- Member
+Person <|-- Librarian
+
+Member "1" -- "0..*" Hold
+Borrowable "1" -- "0..*" Hold
+
+Member "0..1" -- "0..*" Borrowable : borrows
+Librarian ..> Item : manages
 
 @enduml
+```
